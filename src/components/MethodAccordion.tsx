@@ -100,9 +100,7 @@ export default function MethodAccordion({ method, dimensions, unit, darkMode, la
   const triBigha = triAreaInSqFt / SQFT_PER_BIGHA;
 
   return (
-    <div className={`border rounded-2xl overflow-hidden shadow-sm transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-    }`}>
+    <div className="border rounded-2xl overflow-hidden transition-colors duration-300 card-surface">
       {/* Accordion Trigger & Selector */}
       <div 
         className={`flex items-center justify-between p-4 border-b gap-3 cursor-pointer select-none transition-colors ${

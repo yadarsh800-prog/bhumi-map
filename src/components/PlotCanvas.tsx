@@ -149,12 +149,12 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
   const drawable = isPlottable(dimensions);
 
   return (
-    <div className={`border rounded-2xl overflow-hidden shadow-sm flex flex-col relative group transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
+    <div className={`border rounded-2xl overflow-hidden flex flex-col relative group transition-colors duration-300 card-surface ${
+      darkMode ? 'text-stone-100' : 'text-stone-900'
     }`}>
       {/* Top Controls */}
       <div className={`px-4 py-3 border-b flex items-center justify-between transition-colors ${
-        darkMode ? 'bg-stone-800/50 border-stone-800 text-stone-100' : 'bg-stone-50 border-stone-100 text-stone-700'
+        darkMode ? 'bg-stone-900/80 border-stone-800 text-stone-100' : 'bg-stone-50/90 border-stone-200/70 text-stone-700'
       }`}>
         <div className="flex items-center gap-1.5">
           <Move className="w-4 h-4 text-brand-600" />
@@ -234,12 +234,35 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
           className="absolute inset-0 w-full h-full drop-shadow-sm select-none"
           viewBox="0 0 400 300"
         >
+          <defs>
+            <linearGradient id="plotFillLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0c5b42" stopOpacity="0.11" />
+              <stop offset="100%" stopColor="#b08d4c" stopOpacity="0.06" />
+            </linearGradient>
+            <linearGradient id="plotFillDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#559b80" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#c8a96c" stopOpacity="0.08" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle Survey Blueprint Corner Marks & North Compass */}
+          <g stroke={darkMode ? "#403a30" : "#d4ccb9"} strokeWidth="1" opacity="0.75" className="pointer-events-none">
+            <path d="M12 18 H22 M17 13 V23" />
+            <path d="M378 18 H388 M383 13 V23" />
+            <path d="M12 282 H22 M17 277 V287" />
+          </g>
+          <g transform="translate(366, 32)" opacity="0.7" className="pointer-events-none">
+            <circle cx="0" cy="0" r="12" fill="none" stroke={darkMode ? "#403a30" : "#d4ccb9"} strokeWidth="1" />
+            <path d="M0 -8 L3 2 L0 0 L-3 2 Z" fill={darkMode ? "#c8a96c" : "#0c5b42"} />
+            <text x="0" y="-14" textAnchor="middle" fontSize="7.5" fontWeight="700" fill={darkMode ? "#a89f8b" : "#7d7461"} fontFamily="monospace">N</text>
+          </g>
+
           {drawable && pA && pB && pC && pD && (
             <>
               {/* Outer Polygon Shade */}
               <polygon
                 points={`${pA.x},${pA.y} ${pB.x},${pB.y} ${pC.x},${pC.y} ${pD.x},${pD.y}`}
-                fill={darkMode ? "rgba(200, 169, 108, 0.10)" : "rgba(12, 91, 66, 0.05)"}
+                fill={darkMode ? "url(#plotFillDark)" : "url(#plotFillLight)"}
                 stroke={darkMode ? "#559b80" : "#0c5b42"}
                 strokeWidth="2.5"
                 strokeLinejoin="round"
@@ -315,13 +338,22 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
                 >
                   {/* Glowing touch target */}
                   <circle cx={pt.x} cy={pt.y} r="16" fill="transparent" className="hover:fill-brand-500/10 transition-colors" />
+                  {/* Outer brass halo */}
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="9"
+                    fill="none"
+                    stroke={darkMode ? "rgba(200, 169, 108, 0.45)" : "rgba(176, 141, 76, 0.45)"}
+                    strokeWidth="1.25"
+                  />
                   {/* Center Dot */}
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r="7"
+                    r="5.5"
                     fill="#b08d4c"
-                    stroke={darkMode ? "#100e0b" : "#fffdf8"}
+                    stroke={darkMode ? "#100e0b" : "#fcfaf4"}
                     strokeWidth="2"
                     className="group-hover/handle:scale-125 transition-transform shadow-md"
                   />

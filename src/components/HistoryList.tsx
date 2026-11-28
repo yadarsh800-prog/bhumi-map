@@ -53,9 +53,7 @@ export default function HistoryList({
   };
 
   return (
-    <div className={`p-5 md:p-6 rounded-2xl border shadow-sm space-y-5 transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-    }`}>
+    <div className="p-5 md:p-6 rounded-2xl border space-y-5 transition-colors duration-300 card-surface">
       <div className={`flex items-center justify-between border-b pb-3 ${
         darkMode ? 'border-stone-850' : 'border-stone-100'
       }`}>

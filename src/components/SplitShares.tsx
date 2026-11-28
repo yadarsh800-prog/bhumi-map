@@ -45,9 +45,7 @@ export default function SplitShares({
   const shareValue = areaInUnit / sharesCount;
 
   return (
-    <div className={`p-5 rounded-2xl border shadow-sm relative group transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-    }`}>
+    <div className="p-5 rounded-2xl border relative group transition-colors duration-300 card-surface">
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-300">
           <Users className="w-5 h-5" />

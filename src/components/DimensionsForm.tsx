@@ -52,15 +52,13 @@ export default function DimensionsForm({
   };
 
   return (
-    <div className={`p-5 md:p-6 rounded-2xl border shadow-sm space-y-5 transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-    }`}>
+    <div className="p-5 md:p-6 rounded-2xl border space-y-5 transition-colors duration-300 card-surface">
       {/* Title block */}
       <div className={`flex items-center justify-between border-b pb-3 ${
-        darkMode ? 'border-stone-800' : 'border-stone-100'
+        darkMode ? 'border-stone-800' : 'border-stone-200/70'
       }`}>
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-600">
+          <div className="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-400">
             <Ruler className="w-4.5 h-4.5" />
           </div>
           <div>
@@ -68,11 +66,11 @@ export default function DimensionsForm({
               {t.dimensionsTitle}
             </h2>
             <p className={`text-[11px] font-medium ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
-              {t.dimensionsSubtitle} <span className="font-semibold text-brand-600 dark:text-brand-400">{getUnitName()}</span>
+              {t.dimensionsSubtitle} <span className="font-semibold text-brand-700 dark:text-brand-400">{getUnitName()}</span>
             </p>
           </div>
         </div>
-        <span className={`text-xs px-2 py-1 rounded-md font-semibold font-mono ${
+        <span className={`text-xs px-2.5 py-1 rounded-lg font-semibold font-mono ${
           darkMode ? 'bg-stone-800 text-stone-300' : 'bg-stone-100 text-stone-600'
         }`}>
           {t.unitLabel}: {getUnitName()}
@@ -85,10 +83,10 @@ export default function DimensionsForm({
         <div className="space-y-1">
           <label className={`text-xs font-semibold flex justify-between items-center ${darkMode ? 'text-stone-300' : 'text-stone-700'}`}>
             <span className="flex items-center gap-1">
-              <span className="text-brand-700 dark:text-brand-500 font-bold">AB</span> ({t.eastHindi})
+              <span className="text-brand-700 dark:text-brand-400 font-bold">AB</span> ({t.eastHindi})
             </span>
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-400'
+              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-500'
             }`}>पूर्व</span>
           </label>
           <div className="relative">
@@ -99,12 +97,15 @@ export default function DimensionsForm({
               value={dimensions.sideAB || ''}
               onChange={(e) => handleInputChange('sideAB', e.target.value)}
               placeholder="0.00"
-              className={`w-full border focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl p-3 text-sm font-semibold font-mono transition-all ${
+              className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
-                  ? 'bg-stone-800 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-stone-50 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
+                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
+              {getLengthSuffix()}
+            </span>
           </div>
         </div>
 
@@ -112,10 +113,10 @@ export default function DimensionsForm({
         <div className="space-y-1">
           <label className={`text-xs font-semibold flex justify-between items-center ${darkMode ? 'text-stone-300' : 'text-stone-700'}`}>
             <span className="flex items-center gap-1">
-              <span className="text-brand-700 dark:text-brand-500 font-bold">BC</span> ({t.northHindi})
+              <span className="text-brand-700 dark:text-brand-400 font-bold">BC</span> ({t.northHindi})
             </span>
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-400'
+              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-500'
             }`}>उत्तर</span>
           </label>
           <div className="relative">
@@ -126,12 +127,15 @@ export default function DimensionsForm({
               value={dimensions.sideBC || ''}
               onChange={(e) => handleInputChange('sideBC', e.target.value)}
               placeholder="0.00"
-              className={`w-full border focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl p-3 text-sm font-semibold font-mono transition-all ${
+              className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
-                  ? 'bg-stone-800 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-stone-50 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
+                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
+              {getLengthSuffix()}
+            </span>
           </div>
         </div>
 
@@ -139,10 +143,10 @@ export default function DimensionsForm({
         <div className="space-y-1">
           <label className={`text-xs font-semibold flex justify-between items-center ${darkMode ? 'text-stone-300' : 'text-stone-700'}`}>
             <span className="flex items-center gap-1">
-              <span className="text-brand-700 dark:text-brand-500 font-bold">CD</span> ({t.westHindi})
+              <span className="text-brand-700 dark:text-brand-400 font-bold">CD</span> ({t.westHindi})
             </span>
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-400'
+              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-500'
             }`}>पश्चिम</span>
           </label>
           <div className="relative">
@@ -153,12 +157,15 @@ export default function DimensionsForm({
               value={dimensions.sideCD || ''}
               onChange={(e) => handleInputChange('sideCD', e.target.value)}
               placeholder="0.00"
-              className={`w-full border focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl p-3 text-sm font-semibold font-mono transition-all ${
+              className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
-                  ? 'bg-stone-800 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-stone-50 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
+                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
+              {getLengthSuffix()}
+            </span>
           </div>
         </div>
 
@@ -166,10 +173,10 @@ export default function DimensionsForm({
         <div className="space-y-1">
           <label className={`text-xs font-semibold flex justify-between items-center ${darkMode ? 'text-stone-300' : 'text-stone-700'}`}>
             <span className="flex items-center gap-1">
-              <span className="text-brand-700 dark:text-brand-500 font-bold">DA</span> ({t.southHindi})
+              <span className="text-brand-700 dark:text-brand-400 font-bold">DA</span> ({t.southHindi})
             </span>
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-400'
+              darkMode ? 'bg-stone-800 text-stone-400' : 'bg-stone-100 text-stone-500'
             }`}>दक्षिण</span>
           </label>
           <div className="relative">
@@ -180,23 +187,26 @@ export default function DimensionsForm({
               value={dimensions.sideDA || ''}
               onChange={(e) => handleInputChange('sideDA', e.target.value)}
               placeholder="0.00"
-              className={`w-full border focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl p-3 text-sm font-semibold font-mono transition-all ${
+              className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
-                  ? 'bg-stone-800 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-stone-50 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
+                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
+              {getLengthSuffix()}
+            </span>
           </div>
         </div>
       </div>
 
       {/* Precision Diagonal (Option) */}
-      <div className={`pt-4 border-t ${darkMode ? 'border-stone-800' : 'border-stone-100'}`}>
+      <div className={`pt-4 border-t ${darkMode ? 'border-stone-800' : 'border-stone-200/70'}`}>
         <div className="flex items-center gap-2 mb-2">
-          <div className="w-5 h-5 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-300">
+          <div className="w-5 h-5 rounded-full bg-gold-500/15 flex items-center justify-center text-gold-700 dark:text-gold-300">
             <Sparkles className="w-3 h-3" />
           </div>
-          <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider">
+          <span className="text-[10px] font-bold text-gold-700 dark:text-gold-300 uppercase tracking-wider">
             {t.precisionOption}
           </span>
         </div>
@@ -216,12 +226,15 @@ export default function DimensionsForm({
               value={dimensions.diagonalBD || ''}
               onChange={(e) => handleInputChange('diagonalBD', e.target.value)}
               placeholder={language === 'hi' ? 'विकर्ण की माप दर्ज करें (वैकल्पिक)' : 'Enter diagonal measurement (optional)'}
-              className={`w-full border-2 border-dashed focus:border-solid focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl p-3 text-sm font-semibold font-mono transition-all ${
+              className={`w-full border-2 border-dashed focus:border-solid focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
-                  ? 'bg-stone-800 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-stone-50 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
+                  : 'bg-[#f4efe3] border-stone-300 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
+              {getLengthSuffix()}
+            </span>
           </div>
           <p className={`text-[10px] ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
             {t.precisionNotice}

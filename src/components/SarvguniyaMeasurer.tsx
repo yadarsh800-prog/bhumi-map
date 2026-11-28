@@ -452,9 +452,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
         {/* Left Control and Inputs Column */}
         <div className="lg:col-span-5 space-y-5">
           {/* Controls Panel */}
-          <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
-            darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-          }`}>
+          <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 card-surface">
             <div className="flex items-center justify-between border-b pb-3 border-stone-200 dark:border-stone-800">
               <div className="flex items-center gap-2">
                 <Settings className="w-4 h-4 text-brand-600" />
@@ -621,9 +619,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
           </div>
 
           {/* Sides Dimensions Card */}
-          <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
-            darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-          }`}>
+          <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 card-surface">
             <div className="flex items-center gap-2 border-b pb-3 border-stone-200 dark:border-stone-800">
               <Ruler className="w-4 h-4 text-brand-600" />
               <span className="text-xs font-bold uppercase tracking-wider">{t.sidesTitle}</span>
@@ -757,9 +753,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-5 animate-fadeIn"
               >
-                <div className={`p-8 rounded-2xl border shadow-xs text-center space-y-3 transition-all duration-300 ${
-                  darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-                }`}>
+                <div className="p-8 rounded-2xl border text-center space-y-3 transition-all duration-300 card-surface">
                   <div className="w-12 h-12 rounded-full bg-brand-500/10 text-brand-600 flex items-center justify-center mx-auto mb-2">
                     <Ruler className="w-6 h-6" />
                   </div>
@@ -806,9 +800,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                 )}
 
                 {/* Converted Ground Distances (Section 1) */}
-                <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
-                  darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-                }`}>
+                <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 card-surface">
                   <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
                     <Compass className="w-4 h-4 text-brand-600" />
                     <span className="text-xs font-bold uppercase tracking-wider">{t.distTitle}</span>
@@ -864,9 +856,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                 {results.isComplete && (
                   <>
                     {/* Averages Section */}
-                    <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
-                      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-                    }`}>
+                    <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 card-surface">
                       <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
                         <Layers className="w-4 h-4 text-brand-600" />
                         <span className="text-xs font-bold uppercase tracking-wider">{t.avgTitle}</span>
@@ -900,9 +890,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                     </div>
 
                     {/* Area Section */}
-                    <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
-                      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-                    }`}>
+                    <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 card-surface">
                       <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
                         <TrendingUp className="w-4 h-4 text-brand-600" />
                         <span className="text-xs font-bold uppercase tracking-wider">{t.areaTitle}</span>
@@ -990,9 +978,7 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                     </div>
 
                     {/* Local Regional Conversion Section */}
-                    <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
-                      darkMode ? 'bg-stone-900 border-stone-800 animate-fadeIn' : 'bg-white border-stone-200 animate-fadeIn'
-                    }`}>
+                    <div className="p-5 rounded-2xl border space-y-4 transition-all duration-300 animate-fadeIn card-surface">
                       <div className="flex items-center gap-2 border-b pb-3 border-stone-200 dark:border-stone-800">
                         <Layers className="w-4 h-4 text-brand-600" />
                         <span className="text-xs font-bold uppercase tracking-wider">{t.localTitle}</span>
