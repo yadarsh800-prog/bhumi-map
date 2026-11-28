@@ -215,28 +215,29 @@ export default function App() {
       />
 
       {/* Main Container Grid */}
-      <main className="pt-6 px-4 md:px-10 max-w-6xl mx-auto space-y-6">
+      <main className="pt-4 sm:pt-5 px-4 md:px-10 max-w-6xl mx-auto space-y-5">
         
-        {/* Tool Selector Bar (Pill control) */}
-        <div className="flex justify-center">
-          <div className={`p-1 rounded-xl flex gap-1 w-full max-w-md shadow-inner border transition-colors duration-300 relative ${
-            darkMode ? 'bg-stone-900 border-stone-800' : 'bg-stone-200 border-stone-300'
+        {/* Tool & Unit Switcher Strip */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          {/* Tool Selector Bar (Pill control) */}
+          <div className={`p-1 rounded-xl flex gap-1 w-full sm:w-auto sm:min-w-[290px] border transition-colors duration-300 relative ${
+            darkMode ? 'bg-stone-900 border-stone-800' : 'bg-stone-200/75 border-stone-250'
           }`}>
             <motion.button
               onClick={() => setActiveTool('standard')}
-              whileTap={{ scale: 0.95 }}
-              className={`relative flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
+              whileTap={{ scale: 0.96 }}
+              className={`relative flex-1 py-2 px-3.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
                 activeTool === 'standard'
                   ? 'text-white z-10'
                   : darkMode 
                     ? 'text-stone-400 hover:text-stone-200' 
-                    : 'text-stone-600 hover:text-stone-800'
+                    : 'text-stone-600 hover:text-stone-900'
               }`}
             >
               {activeTool === 'standard' && (
                 <motion.div
                   layoutId="activeTool"
-                  className="absolute inset-0 bg-brand-600 rounded-lg shadow-sm shadow-black/10"
+                  className="absolute inset-0 bg-brand-700 rounded-lg shadow-xs"
                   style={{ zIndex: -1 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
@@ -248,19 +249,19 @@ export default function App() {
             </motion.button>
             <motion.button
               onClick={() => setActiveTool('sarvguniya')}
-              whileTap={{ scale: 0.95 }}
-              className={`relative flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
+              whileTap={{ scale: 0.96 }}
+              className={`relative flex-1 py-2 px-3.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
                 activeTool === 'sarvguniya'
                   ? 'text-white z-10'
                   : darkMode 
                     ? 'text-stone-400 hover:text-stone-200' 
-                    : 'text-stone-600 hover:text-stone-800'
+                    : 'text-stone-600 hover:text-stone-900'
               }`}
             >
               {activeTool === 'sarvguniya' && (
                 <motion.div
                   layoutId="activeTool"
-                  className="absolute inset-0 bg-brand-600 rounded-lg shadow-sm shadow-black/10"
+                  className="absolute inset-0 bg-brand-700 rounded-lg shadow-xs"
                   style={{ zIndex: -1 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
@@ -271,31 +272,29 @@ export default function App() {
               </span>
             </motion.button>
           </div>
-        </div>
 
-        {/* Unit Selector Bar (Pill control) */}
-        {activeTool === 'standard' && (
-          <div className="flex justify-center">
-            <div className={`p-1 rounded-xl flex gap-1 w-full max-w-md shadow-inner border transition-colors duration-300 relative ${
-              darkMode ? 'bg-stone-900 border-stone-800' : 'bg-stone-200 border-stone-300'
+          {/* Unit Selector Bar (Pill control) */}
+          {activeTool === 'standard' && (
+            <div className={`p-1 rounded-xl flex gap-1 w-full sm:w-auto sm:min-w-[260px] border transition-colors duration-300 relative ${
+              darkMode ? 'bg-stone-900 border-stone-800' : 'bg-stone-200/75 border-stone-250'
             }`}>
               {(['feet', 'links', 'lattha'] as MeasuringUnit[]).map((u) => (
                 <motion.button
                   key={u}
                   onClick={() => setUnit(u)}
-                  whileTap={{ scale: 0.95 }}
-                  className={`relative flex-1 py-2 px-4 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
+                  whileTap={{ scale: 0.96 }}
+                  className={`relative flex-1 py-2 px-3.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none outline-none ${
                     unit === u
                       ? 'text-white z-10'
                       : darkMode 
                         ? 'text-stone-400 hover:text-stone-200' 
-                        : 'text-stone-600 hover:text-stone-800'
+                        : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   {unit === u && (
                     <motion.div
                       layoutId="activeUnit"
-                      className="absolute inset-0 bg-brand-600 rounded-lg shadow-sm shadow-black/10"
+                      className="absolute inset-0 bg-brand-700 rounded-lg shadow-xs"
                       style={{ zIndex: -1 }}
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
@@ -304,8 +303,8 @@ export default function App() {
                 </motion.button>
               ))}
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Desktop Dual-Column Columns Layout (md+) */}
         <div className={`${activeTool === 'standard' ? 'hidden md:grid' : 'hidden'} grid-cols-12 gap-6 items-start`}>
@@ -340,16 +339,17 @@ export default function App() {
           </div>
 
           {/* Right Column: Calculations & persistence (5 cols) */}
-          <div className="col-span-5 space-y-6">
+          <div className="col-span-5 space-y-5">
             {/* Primary Calculations Output */}
-            <div className="bg-brand-800 p-6 rounded-2xl text-white shadow-sm shadow-brand-950/20 flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/60">
+            <div className="bg-brand-800 p-6 rounded-2xl text-white shadow-sm shadow-brand-950/20 flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/70">
               <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-              <div className="absolute -top-16 -right-10 w-40 h-40 bg-brand-400/10 rounded-full blur-2xl"></div>
-              <span className="text-[9.5px] font-semibold text-brand-200 uppercase tracking-[0.2em] mb-2 text-center">
+              <div className="absolute -top-16 -right-10 w-44 h-44 bg-brand-400/15 rounded-full blur-2xl pointer-events-none"></div>
+              <div className="absolute -bottom-16 -left-10 w-36 h-36 bg-gold-400/10 rounded-full blur-2xl pointer-events-none"></div>
+              <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.18em] mb-2 text-center">
                 {t.totalCalculatedArea}
               </span>
               <div className="flex items-baseline gap-2 justify-center">
-                <span className="text-[2.6rem] leading-none font-serif font-medium tracking-tight tabular-nums">
+                <span className="text-[2.65rem] leading-none font-serif font-medium tracking-tight tabular-nums">
                   {calculatedAreaInUnit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
                 <span className="text-[11px] font-semibold text-gold-300 uppercase tracking-[0.14em]">{getUnitSuffix()}</span>
@@ -357,37 +357,35 @@ export default function App() {
 
               {/* Converted absolute Square Feet display */}
               {unit !== 'feet' && (
-                <p className="text-[11px] text-brand-200 mt-2 font-mono">
+                <p className="text-xs text-brand-200 mt-2 font-mono tabular-nums">
                   ≈ {areaInSqFt.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sq ft
                 </p>
               )}
 
-              <div className="mt-5 w-full bg-white/10 h-[3px] rounded-full overflow-hidden">
-                <div className="bg-gradient-to-r from-gold-400/70 to-gold-200/70 h-full w-full"></div>
-              </div>
+              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"></div>
             </div>
 
             {/* Indian local subdivisions conversions */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className={`p-4 rounded-xl border text-center space-y-0.5 transition-colors duration-300 ${
-                darkMode ? 'bg-brand-500/10 border-brand-500/10' : 'bg-brand-50 border-brand-200/80'
+            <div className="grid grid-cols-2 gap-3.5">
+              <div className={`p-4 rounded-2xl border text-center space-y-1 shadow-xs transition-colors duration-300 ${
+                darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
               }`}>
-                <span className="text-[10px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-widest block">{t.biswa}</span>
-                <span className="text-2xl font-bold font-mono text-brand-950 dark:text-brand-300">{biswa.toFixed(2)}</span>
-                <span className={`text-[9px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{t.northUPRegion}</span>
+                <span className="text-[11px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.biswa}</span>
+                <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{biswa.toFixed(2)}</span>
+                <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{t.northUPRegion}</span>
               </div>
-              <div className={`p-4 rounded-xl border text-center space-y-0.5 transition-colors duration-300 ${
-                darkMode ? 'bg-brand-500/10 border-brand-500/10' : 'bg-brand-50 border-brand-200/80'
+              <div className={`p-4 rounded-2xl border text-center space-y-1 shadow-xs transition-colors duration-300 ${
+                darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
               }`}>
-                <span className="text-[10px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-widest block">{t.bigha}</span>
-                <span className="text-2xl font-bold font-mono text-brand-950 dark:text-brand-300">{bigha.toFixed(2)}</span>
-                <span className={`text-[9px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{t.standardRevenue}</span>
+                <span className="text-[11px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.bigha}</span>
+                <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{bigha.toFixed(2)}</span>
+                <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{t.standardRevenue}</span>
               </div>
-              <div className={`p-3.5 rounded-xl border text-center space-y-0.5 col-span-2 flex items-center justify-between px-6 transition-colors duration-300 ${
-                darkMode ? 'bg-brand-500/10 border-brand-500/10' : 'bg-brand-50 border-brand-200/80'
+              <div className={`p-3.5 rounded-2xl border col-span-2 flex items-center justify-between px-5 shadow-xs transition-colors duration-300 ${
+                darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
               }`}>
-                <span className={`text-[10px] font-bold uppercase tracking-widest ${darkMode ? 'text-brand-400' : 'text-brand-900'}`}>{t.acre}</span>
-                <span className={`text-lg font-bold font-mono ${darkMode ? 'text-brand-300' : 'text-brand-950'}`}>{acre.toFixed(3)}</span>
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${darkMode ? 'text-brand-400' : 'text-brand-800'}`}>{t.acre}</span>
+                <span className={`text-lg font-bold font-mono tabular-nums ${darkMode ? 'text-brand-300' : 'text-brand-950'}`}>{acre.toFixed(3)}</span>
               </div>
             </div>
 
@@ -412,11 +410,11 @@ export default function App() {
             />
 
             {/* Atmospheric illustration */}
-            <div className={`rounded-2xl overflow-hidden h-44 relative border shadow-sm transition-colors duration-300 ${
+            <div className={`rounded-2xl overflow-hidden h-32 relative border shadow-xs transition-colors duration-300 ${
               darkMode ? 'border-stone-800' : 'border-stone-200'
             }`}>
               <FieldBanner className="absolute inset-0 w-full h-full" />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-stone-950/5 to-transparent flex items-end p-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/15 to-transparent flex items-end p-4">
                 <p className="text-white text-xs font-medium italic leading-snug">
                   {t.precisionQuote}
                 </p>
@@ -467,37 +465,45 @@ export default function App() {
                 />
 
                 {/* Mobile Primary Result Box */}
-                <div className="bg-brand-800 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/60">
+                <div className="bg-brand-800 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/70 shadow-sm">
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-                  <span className="text-[9px] font-semibold text-brand-200 uppercase tracking-[0.2em] mb-2 text-center">
+                  <div className="absolute -top-12 -right-8 w-32 h-32 bg-brand-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                  <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.16em] mb-2 text-center">
                     {t.totalCalculatedArea}
                   </span>
                   <div className="flex items-baseline gap-2 justify-center">
-                    <span className="text-[2rem] leading-none font-serif font-medium tabular-nums">
+                    <span className="text-[2.1rem] leading-none font-serif font-medium tabular-nums">
                       {calculatedAreaInUnit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
-                    <span className="text-[10px] uppercase font-semibold text-gold-300 tracking-[0.12em]">{getUnitSuffix()}</span>
+                    <span className="text-[11px] uppercase font-semibold text-gold-300 tracking-[0.12em]">{getUnitSuffix()}</span>
                   </div>
                   {unit !== 'feet' && (
-                    <p className="text-[10px] text-brand-200 font-mono mt-1.5">
+                    <p className="text-[11px] text-brand-200 font-mono tabular-nums mt-1.5">
                       ≈ {areaInSqFt.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sq ft
                     </p>
                   )}
+                  <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"></div>
                 </div>
 
                 {/* Mobile conversions */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className={`p-3 rounded-xl border text-center transition-colors duration-300 ${
-                    darkMode ? 'bg-brand-500/10 border-brand-500/10' : 'bg-brand-50 border-brand-200/80'
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className={`p-3 rounded-2xl border text-center shadow-xs transition-colors duration-300 ${
+                    darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
                   }`}>
-                    <span className="text-[9px] font-bold text-brand-900 dark:text-brand-400 uppercase block">{t.biswa}</span>
-                    <span className="text-lg font-bold font-mono text-brand-950 dark:text-brand-300">{biswa.toFixed(2)}</span>
+                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.biswa}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{biswa.toFixed(2)}</span>
                   </div>
-                  <div className={`p-3 rounded-xl border text-center transition-colors duration-300 ${
-                    darkMode ? 'bg-brand-500/10 border-brand-500/10' : 'bg-brand-50 border-brand-200/80'
+                  <div className={`p-3 rounded-2xl border text-center shadow-xs transition-colors duration-300 ${
+                    darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
                   }`}>
-                    <span className="text-[9px] font-bold text-brand-900 dark:text-brand-400 uppercase block">{t.bigha}</span>
-                    <span className="text-lg font-bold font-mono text-brand-950 dark:text-brand-300">{bigha.toFixed(2)}</span>
+                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.bigha}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{bigha.toFixed(2)}</span>
+                  </div>
+                  <div className={`p-3 rounded-2xl border text-center shadow-xs transition-colors duration-300 ${
+                    darkMode ? 'bg-stone-900 border-brand-500/20' : 'bg-white border-brand-200/80'
+                  }`}>
+                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.acre}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{acre.toFixed(3)}</span>
                   </div>
                 </div>
               </motion.div>
@@ -512,16 +518,16 @@ export default function App() {
                 transition={{ duration: 0.18, ease: "easeInOut" }}
                 className="space-y-5"
               >
-                <div className="bg-brand-800 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/60">
+                <div className="bg-brand-800 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/70 shadow-sm">
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-                  <span className="text-[9px] font-semibold text-brand-200 uppercase tracking-[0.2em] mb-2">
+                  <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.16em] mb-2">
                     {t.totalCalculatedArea}
                   </span>
                   <div className="flex items-baseline gap-2 justify-center">
-                    <span className="text-[2rem] leading-none font-serif font-medium tabular-nums">
+                    <span className="text-[2.1rem] leading-none font-serif font-medium tabular-nums">
                       {calculatedAreaInUnit.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                     </span>
-                    <span className="text-[10px] uppercase font-semibold text-gold-300 tracking-[0.12em]">{getUnitSuffix()}</span>
+                    <span className="text-[11px] uppercase font-semibold text-gold-300 tracking-[0.12em]">{getUnitSuffix()}</span>
                   </div>
                 </div>
 
@@ -535,11 +541,11 @@ export default function App() {
                 />
 
                 {/* Atmospheric illustration */}
-                <div className={`rounded-2xl overflow-hidden h-36 relative border transition-colors duration-300 ${
+                <div className={`rounded-2xl overflow-hidden h-28 relative border shadow-xs transition-colors duration-300 ${
                   darkMode ? 'border-stone-800' : 'border-stone-200'
                 }`}>
                   <FieldBanner className="absolute inset-0 w-full h-full" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 to-transparent flex items-end p-4">
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 to-transparent flex items-end p-4">
                     <p className="text-white text-xs font-medium italic leading-snug">
                       {t.precisionQuote}
                     </p>

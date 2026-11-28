@@ -50,32 +50,26 @@ export default function Header({
 
           {/* Title & Subtitle */}
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg sm:text-xl md:text-[1.45rem] font-serif font-medium tracking-tight text-stone-900 dark:text-stone-50 leading-tight py-1 truncate">
-                {t.title}
-              </h1>
-              {/* Premium v2.5 Badge */}
-              <span className="hidden sm:inline-flex text-[8px] sm:text-[9px] bg-gold-500/10 dark:bg-gold-400/10 text-gold-700 dark:text-gold-300 px-2 py-0.5 rounded-full font-semibold border border-gold-500/25 dark:border-gold-400/25 tracking-[0.12em] uppercase shrink-0 items-center gap-1">
-                v2.5
-              </span>
-            </div>
-            <p className="hidden sm:block text-[10px] md:text-[11px] text-stone-500 dark:text-stone-400 font-medium tracking-wide truncate mt-1">
+            <h1 className="text-lg sm:text-xl md:text-[1.45rem] font-serif font-medium tracking-tight text-stone-900 dark:text-stone-50 leading-tight truncate">
+              {t.title}
+            </h1>
+            <p className="hidden sm:block text-[11px] text-stone-500 dark:text-stone-400 font-medium tracking-wide truncate mt-0.5">
               {t.subtitle}
             </p>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 shrink-0">
           {/* Single-Button Language Toggle (Saves huge horizontal space on mobile) */}
           <motion.button
             onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
             whileTap={{ scale: 0.95 }}
-            whileHover={{ scale: 1.05 }}
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border font-bold text-xs flex items-center justify-center transition-all cursor-pointer select-none ${
+            whileHover={{ scale: 1.04 }}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border font-bold text-xs flex items-center justify-center transition-all cursor-pointer select-none shadow-xs ${
               darkMode 
                 ? 'bg-stone-900 border-stone-800 text-stone-200 hover:bg-stone-850' 
-                : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
+                : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-100'
             }`}
             title={language === 'en' ? "हिन्दी में बदलें" : "Switch to English"}
           >
@@ -88,11 +82,11 @@ export default function Header({
           <motion.button
             onClick={() => setDarkMode(!darkMode)}
             whileTap={{ scale: 0.9 }}
-            whileHover={{ scale: 1.05 }}
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+            whileHover={{ scale: 1.04 }}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer shadow-xs ${
               darkMode 
                 ? 'bg-stone-900 border-stone-800 text-brand-400 hover:bg-stone-850' 
-                : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
+                : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-100'
             }`}
             title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
@@ -104,10 +98,10 @@ export default function Header({
             onClick={onOpenGuide}
             whileTap={{ scale: 0.95 }}
             whileHover={{ scale: 1.03 }}
-            className={`h-9 sm:h-10 px-3 rounded-xl border transition-all flex items-center gap-1.5 text-[10px] sm:text-xs font-bold cursor-pointer ${
+            className={`h-9 sm:h-10 px-3 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] sm:text-xs font-bold cursor-pointer shadow-xs ${
               darkMode
                 ? 'bg-stone-900 border-stone-800 text-stone-300 hover:bg-stone-850'
-                : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
+                : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-100'
             }`}
             title="Formula Guide"
           >
@@ -120,7 +114,7 @@ export default function Header({
             onClick={onExportPDF}
             whileTap={{ scale: 0.95 }}
             whileHover={{ scale: 1.03 }}
-            className="relative group h-9 sm:h-10 bg-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-700 text-white px-3 sm:px-4 rounded-xl font-semibold text-[10px] sm:text-xs tracking-wide transition-colors flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0"
+            className="relative group h-9 sm:h-10 bg-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-700 text-white px-3 sm:px-4 rounded-xl font-semibold text-[11px] sm:text-xs tracking-wide transition-colors flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 shadow-xs"
             title={t.pdfReport}
           >
             <FileText className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-brand-100 shrink-0" />

@@ -6,7 +6,7 @@ between shareholders, and keep a history of saved calculations.
 
 Runs entirely in the browser. No backend, no account, no network calls after the page loads.
 
-**Live app:** <https://ypayal9555-prog.github.io/bhumi-map/>
+**Live app:** <https://yadarsh800-prog.github.io/bhumi-map/>
 
 ## Features
 
@@ -97,7 +97,7 @@ nothing reads it.
 
 `npm run build` emits a static site into `dist/`, so any static host works:
 
-- **GitHub Pages** — live at <https://ypayal9555-prog.github.io/bhumi-map/>. Every push to
+- **GitHub Pages** — live at <https://yadarsh800-prog.github.io/bhumi-map/>. Every push to
   `main` runs `.github/workflows/deploy-pages.yml`, which type-checks, tests, builds and
   publishes. The base path is derived from `GITHUB_REPOSITORY` in `vite.config.ts`, so a fork
   or a rename deploys to its own subpath without edits. Local builds stay at `/`.
@@ -106,11 +106,11 @@ nothing reads it.
 
 ## Repository
 
-Published at <https://github.com/ypayal9555-prog/bhumi-map> (public, default branch `main`).
+Published at <https://github.com/yadarsh800-prog/bhumi-map> (public, default branch `main`).
 To work from another machine:
 
 ```bash
-git clone https://github.com/ypayal9555-prog/bhumi-map.git
+git clone https://github.com/yadarsh800-prog/bhumi-map.git
 cd bhumi-map
 npm ci
 npm run dev      # http://localhost:3000

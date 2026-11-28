@@ -446,33 +446,23 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
   }, [mode, scale, instrument, sideAB, sideBC, sideCD, sideDA, results, onDataChange]);
 
   return (
-    <div className="space-y-6">
-      {/* Introduction Card */}
-      <div className={`p-5 rounded-2xl border transition-all duration-300 ${
-        darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
-      }`}>
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-600">
-            <Compass className="w-5 h-5 animate-spin-slow" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold tracking-tight">{t.title}</h2>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{t.subtitle}</p>
-          </div>
-        </div>
-      </div>
-
+    <div className="space-y-5">
       {/* Main Form Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Control and Inputs Column */}
         <div className="lg:col-span-5 space-y-5">
           {/* Controls Panel */}
-          <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
+          <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
             darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
           }`}>
-            <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
-              <Settings className="w-4 h-4 text-brand-600" />
-              <span className="text-xs font-bold uppercase tracking-wider">{language === 'hi' ? 'सेटिंग्स' : 'Configuration'}</span>
+            <div className="flex items-center justify-between border-b pb-3 border-stone-200 dark:border-stone-800">
+              <div className="flex items-center gap-2">
+                <Settings className="w-4 h-4 text-brand-600" />
+                <span className="text-xs font-bold uppercase tracking-wider">{language === 'hi' ? 'सेटिंग्स' : 'Configuration'}</span>
+              </div>
+              <span className="text-[11px] font-medium text-stone-500 dark:text-stone-400">
+                {mode === 'map' ? scale : (language === 'hi' ? 'सीधी ज़मीन' : 'Ground')}
+              </span>
             </div>
 
             {/* Mode selection */}
@@ -631,11 +621,11 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
           </div>
 
           {/* Sides Dimensions Card */}
-          <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
+          <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
             darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
           }`}>
-            <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
-              <Ruler className="w-4 h-4 text-brand-600 animate-pulse" />
+            <div className="flex items-center gap-2 border-b pb-3 border-stone-200 dark:border-stone-800">
+              <Ruler className="w-4 h-4 text-brand-600" />
               <span className="text-xs font-bold uppercase tracking-wider">{t.sidesTitle}</span>
             </div>
 
@@ -767,20 +757,20 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-5 animate-fadeIn"
               >
-                <div className={`p-10 rounded-3xl border text-center space-y-3 transition-all duration-300 ${
+                <div className={`p-8 rounded-2xl border shadow-xs text-center space-y-3 transition-all duration-300 ${
                   darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
                 }`}>
                   <div className="w-12 h-12 rounded-full bg-brand-500/10 text-brand-600 flex items-center justify-center mx-auto mb-2">
                     <Ruler className="w-6 h-6" />
                   </div>
                   <h3 className="text-sm font-bold">{t.noSidesMsg}</h3>
-                  <p className="text-xs text-stone-500 max-w-sm mx-auto">{t.incompleteMsg}</p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400 max-w-sm mx-auto leading-relaxed">{t.incompleteMsg}</p>
                   
-                  <div className="pt-4 max-w-xs mx-auto border-t border-stone-250 dark:border-stone-800">
-                    <span className="text-[10px] font-bold text-brand-600 uppercase tracking-widest block mb-1">
+                  <div className="pt-4 max-w-xs mx-auto border-t border-stone-200 dark:border-stone-800">
+                    <span className="text-[11px] font-bold text-brand-600 uppercase tracking-wider block mb-1">
                       {t.scaleCardTitle}
                     </span>
-                    <p className="text-[10px] text-stone-400">
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">
                       {t.scaleCardDesc}
                     </p>
                   </div>
@@ -1000,29 +990,29 @@ export default function SarvguniyaMeasurer({ darkMode, language, onDataChange }:
                     </div>
 
                     {/* Local Regional Conversion Section */}
-                    <div className={`p-5 rounded-2xl border space-y-4 transition-all duration-300 ${
+                    <div className={`p-5 rounded-2xl border shadow-xs space-y-4 transition-all duration-300 ${
                       darkMode ? 'bg-stone-900 border-stone-800 animate-fadeIn' : 'bg-white border-stone-200 animate-fadeIn'
                     }`}>
-                      <div className="flex items-center gap-2 border-b pb-3 border-stone-250 dark:border-stone-800">
+                      <div className="flex items-center gap-2 border-b pb-3 border-stone-200 dark:border-stone-800">
                         <Layers className="w-4 h-4 text-brand-600" />
                         <span className="text-xs font-bold uppercase tracking-wider">{t.localTitle}</span>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className={`p-4 rounded-xl border text-center space-y-1 transition-colors duration-300 ${
-                          darkMode ? 'bg-brand-500/10 border-brand-500/15' : 'bg-brand-50 border-brand-200/80'
+                          darkMode ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-50/70 border-brand-200/80'
                         }`}>
-                          <span className="text-[10px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-widest block">{t.biswa}</span>
-                          <span className="text-2xl font-bold font-mono text-brand-950 dark:text-brand-300">{results.area.biswa.toFixed(2)}</span>
-                          <span className={`text-[9px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{language === 'hi' ? `${BISWA_SQFT_LABEL} वर्ग फीट` : `${BISWA_SQFT_LABEL} sq ft`}</span>
+                          <span className="text-[11px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-wider block">{t.biswa}</span>
+                          <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{results.area.biswa.toFixed(2)}</span>
+                          <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{language === 'hi' ? `${BISWA_SQFT_LABEL} वर्ग फीट` : `${BISWA_SQFT_LABEL} sq ft`}</span>
                         </div>
 
                         <div className={`p-4 rounded-xl border text-center space-y-1 transition-colors duration-300 ${
-                          darkMode ? 'bg-brand-500/10 border-brand-500/15' : 'bg-brand-50 border-brand-200/80'
+                          darkMode ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-50/70 border-brand-200/80'
                         }`}>
-                          <span className="text-[10px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-widest block">{t.bigha}</span>
-                          <span className="text-2xl font-bold font-mono text-brand-950 dark:text-brand-300">{results.area.bigha.toFixed(3)}</span>
-                          <span className={`text-[9px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{language === 'hi' ? `${BISWA_PER_BIGHA} बिस्वा` : `${BISWA_PER_BIGHA} Biswa`}</span>
+                          <span className="text-[11px] font-bold text-brand-900 dark:text-brand-400 uppercase tracking-wider block">{t.bigha}</span>
+                          <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{results.area.bigha.toFixed(3)}</span>
+                          <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>{language === 'hi' ? `${BISWA_PER_BIGHA} बिस्वा` : `${BISWA_PER_BIGHA} Biswa`}</span>
                         </div>
                       </div>
                     </div>

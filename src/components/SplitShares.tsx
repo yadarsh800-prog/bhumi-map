@@ -46,7 +46,7 @@ export default function SplitShares({
 
   return (
     <div className={`p-5 rounded-2xl border shadow-sm relative group transition-colors duration-300 ${
-      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-stone-50 border-stone-200'
+      darkMode ? 'bg-stone-900 border-stone-800' : 'bg-white border-stone-200'
     }`}>
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-700 dark:text-brand-300">
@@ -112,11 +112,11 @@ export default function SplitShares({
             <span className={`text-xs font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
               {t.shareEach}
             </span>
-            <span className="text-xl font-bold text-brand-700 dark:text-brand-400">
+            <span className="text-xl font-bold font-mono tabular-nums text-brand-700 dark:text-brand-400">
               {shareValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
-          <span className="text-[10px] font-bold text-white bg-brand-600 px-2 py-1 rounded tracking-wide uppercase">
+          <span className="text-[11px] font-bold text-white bg-brand-600 px-2.5 py-1 rounded-lg tracking-wide uppercase">
             {activeUnitLabel}
           </span>
         </div>
