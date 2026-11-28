@@ -25,7 +25,7 @@ interface MethodAccordionProps {
 }
 
 export default function MethodAccordion({ method, dimensions, unit, darkMode, language, t, isFallback = false }: MethodAccordionProps) {
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const { sideAB, sideBC, sideCD, sideDA, diagonalBD } = dimensions;
 
@@ -103,8 +103,14 @@ export default function MethodAccordion({ method, dimensions, unit, darkMode, la
     <div className="border rounded-2xl overflow-hidden transition-colors duration-300 card-surface">
       {/* Accordion Trigger & Selector */}
       <div 
-        className={`flex items-center justify-between p-4 border-b gap-3 cursor-pointer select-none transition-colors ${
-          darkMode ? 'bg-stone-800/40 border-stone-800' : 'bg-stone-50 border-stone-100'
+        className={`flex items-center justify-between p-4 gap-3 cursor-pointer select-none transition-colors ${
+          isOpen
+            ? darkMode
+              ? 'border-b bg-stone-800/40 border-stone-800'
+              : 'border-b bg-stone-50/80 border-stone-200/70'
+            : darkMode
+              ? 'hover:bg-stone-800/30'
+              : 'hover:bg-stone-50/60'
         }`} 
         onClick={toggleAccordion}
       >
