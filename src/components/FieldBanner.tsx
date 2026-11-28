@@ -46,16 +46,16 @@ export default function FieldBanner({ className = '' }: { className?: string }) 
     >
       <defs>
         <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#041c15" />
-          <stop offset="62%" stopColor="#073024" />
-          <stop offset="100%" stopColor="#0a4b37" />
+          <stop offset="0%" stopColor="#071021" />
+          <stop offset="62%" stopColor="#0c1a33" />
+          <stop offset="100%" stopColor="#17335e" />
         </linearGradient>
         <radialGradient id={`glow-${uid}`} cx="78%" cy="18%" r="58%">
-          <stop offset="0%" stopColor="#dcc79a" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#dcc79a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#e3c98d" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#e3c98d" stopOpacity="0" />
         </radialGradient>
         <pattern id={`grid-${uid}`} width="26" height="26" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="1" fill="#c8a96c" fillOpacity="0.18" />
+          <circle cx="1" cy="1" r="1" fill="#d4b165" fillOpacity="0.18" />
         </pattern>
       </defs>
 
@@ -131,7 +131,7 @@ export default function FieldBanner({ className = '' }: { className?: string }) 
       })}
 
       {/* Bottom shade so the overlaid quote keeps its contrast */}
-      <rect x="0" y="178" width="800" height="142" fill="#041c15" fillOpacity="0.45" />
+      <rect x="0" y="178" width="800" height="142" fill="#071021" fillOpacity="0.5" />
     </svg>
   );
 }

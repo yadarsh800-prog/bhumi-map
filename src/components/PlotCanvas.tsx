@@ -236,25 +236,25 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
         >
           <defs>
             <linearGradient id="plotFillLight" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0c5b42" stopOpacity="0.11" />
-              <stop offset="100%" stopColor="#b08d4c" stopOpacity="0.06" />
+              <stop offset="0%" stopColor="#1f4277" stopOpacity="0.13" />
+              <stop offset="100%" stopColor="#bc9342" stopOpacity="0.07" />
             </linearGradient>
             <linearGradient id="plotFillDark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#559b80" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#c8a96c" stopOpacity="0.08" />
+              <stop offset="0%" stopColor="#5d83be" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#d4b165" stopOpacity="0.09" />
             </linearGradient>
           </defs>
 
           {/* Subtle Survey Blueprint Corner Marks & North Compass */}
-          <g stroke={darkMode ? "#403a30" : "#d4ccb9"} strokeWidth="1" opacity="0.75" className="pointer-events-none">
+          <g stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" opacity="0.8" className="pointer-events-none">
             <path d="M12 18 H22 M17 13 V23" />
             <path d="M378 18 H388 M383 13 V23" />
             <path d="M12 282 H22 M17 277 V287" />
           </g>
-          <g transform="translate(366, 32)" opacity="0.7" className="pointer-events-none">
-            <circle cx="0" cy="0" r="12" fill="none" stroke={darkMode ? "#403a30" : "#d4ccb9"} strokeWidth="1" />
-            <path d="M0 -8 L3 2 L0 0 L-3 2 Z" fill={darkMode ? "#c8a96c" : "#0c5b42"} />
-            <text x="0" y="-14" textAnchor="middle" fontSize="7.5" fontWeight="700" fill={darkMode ? "#a89f8b" : "#7d7461"} fontFamily="monospace">N</text>
+          <g transform="translate(366, 32)" opacity="0.78" className="pointer-events-none">
+            <circle cx="0" cy="0" r="12" fill="none" stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" />
+            <path d="M0 -8 L3 2 L0 0 L-3 2 Z" fill={darkMode ? "#d4b165" : "#17335e"} />
+            <text x="0" y="-14" textAnchor="middle" fontSize="7.5" fontWeight="700" fill={darkMode ? "#94a3b8" : "#64748b"} fontFamily="monospace">N</text>
           </g>
 
           {drawable && pA && pB && pC && pD && (
@@ -263,7 +263,7 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
               <polygon
                 points={`${pA.x},${pA.y} ${pB.x},${pB.y} ${pC.x},${pC.y} ${pD.x},${pD.y}`}
                 fill={darkMode ? "url(#plotFillDark)" : "url(#plotFillLight)"}
-                stroke={darkMode ? "#559b80" : "#0c5b42"}
+                stroke={darkMode ? "#5d83be" : "#17335e"}
                 strokeWidth="2.5"
                 strokeLinejoin="round"
                 className="transition-all duration-150"
@@ -284,8 +284,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
               {/* Length Labels along the Edges */}
               {/* Side AB */}
               <g transform={`translate(${midAB.x}, ${midAB.y - 8})`}>
-                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#211d18" : "#fffdf8"} stroke={darkMode ? "#403a30" : "#e8e2d4"} strokeWidth="1" />
-                <text fill={darkMode ? "#f5f2e9" : "#1a1713"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
+                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#111827" : "#ffffff"} stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" />
+                <text fill={darkMode ? "#f2f5fa" : "#0c1a33"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
                   {dimensions.sideAB}
                   {suffix}
                 </text>
@@ -293,8 +293,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
 
               {/* Side BC */}
               <g transform={`translate(${midBC.x + 12}, ${midBC.y})`}>
-                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#211d18" : "#fffdf8"} stroke={darkMode ? "#403a30" : "#e8e2d4"} strokeWidth="1" />
-                <text fill={darkMode ? "#f5f2e9" : "#1a1713"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
+                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#111827" : "#ffffff"} stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" />
+                <text fill={darkMode ? "#f2f5fa" : "#0c1a33"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
                   {dimensions.sideBC}
                   {suffix}
                 </text>
@@ -302,8 +302,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
 
               {/* Side CD */}
               <g transform={`translate(${midCD.x}, ${midCD.y + 12})`}>
-                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#211d18" : "#fffdf8"} stroke={darkMode ? "#403a30" : "#e8e2d4"} strokeWidth="1" />
-                <text fill={darkMode ? "#f5f2e9" : "#1a1713"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
+                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#111827" : "#ffffff"} stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" />
+                <text fill={darkMode ? "#f2f5fa" : "#0c1a33"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
                   {dimensions.sideCD}
                   {suffix}
                 </text>
@@ -311,8 +311,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
 
               {/* Side DA */}
               <g transform={`translate(${midDA.x - 24}, ${midDA.y})`}>
-                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#211d18" : "#fffdf8"} stroke={darkMode ? "#403a30" : "#e8e2d4"} strokeWidth="1" />
-                <text fill={darkMode ? "#f5f2e9" : "#1a1713"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
+                <rect x="-24" y="-10" width="48" height="16" rx="4" fill={darkMode ? "#111827" : "#ffffff"} stroke={darkMode ? "#334155" : "#cbd5e1"} strokeWidth="1" />
+                <text fill={darkMode ? "#f2f5fa" : "#0c1a33"} fontSize="10" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
                   {dimensions.sideDA}
                   {suffix}
                 </text>
@@ -321,8 +321,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
               {/* Diagonal BD */}
               {dimensions.diagonalBD > 0 && (
                 <g transform={`translate(${midBD.x}, ${midBD.y})`}>
-                  <rect x="-30" y="-10" width="60" height="16" rx="4" fill={darkMode ? "#2b2416" : "#f6eedc"} stroke={darkMode ? "#5f481f" : "#dcc79a"} strokeWidth="1" />
-                  <text fill={darkMode ? "#dcc79a" : "#7a5e2a"} fontSize="9" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
+                  <rect x="-30" y="-10" width="60" height="16" rx="4" fill={darkMode ? "#1e1a12" : "#f9f1df"} stroke={darkMode ? "#7b5b22" : "#e3c98d"} strokeWidth="1" />
+                  <text fill={darkMode ? "#e3c98d" : "#7b5b22"} fontSize="9" fontWeight="bold" textAnchor="middle" y="2" fontFamily="monospace">
                     {t.diagShort} {dimensions.diagonalBD}
                     {suffix}
                   </text>
@@ -344,7 +344,7 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
                     cy={pt.y}
                     r="9"
                     fill="none"
-                    stroke={darkMode ? "rgba(200, 169, 108, 0.45)" : "rgba(176, 141, 76, 0.45)"}
+                    stroke={darkMode ? "rgba(212, 177, 101, 0.5)" : "rgba(188, 147, 66, 0.45)"}
                     strokeWidth="1.25"
                   />
                   {/* Center Dot */}
@@ -352,8 +352,8 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
                     cx={pt.x}
                     cy={pt.y}
                     r="5.5"
-                    fill="#b08d4c"
-                    stroke={darkMode ? "#100e0b" : "#fcfaf4"}
+                    fill="#bc9342"
+                    stroke={darkMode ? "#090d16" : "#ffffff"}
                     strokeWidth="2"
                     className="group-hover/handle:scale-125 transition-transform shadow-md"
                   />
@@ -361,7 +361,7 @@ export default function PlotCanvas({ dimensions, unit, onDimensionsChanged, dark
                   <text
                     x={pt.x + (pt.id === 'A' || pt.id === 'D' ? -15 : 15)}
                     y={pt.y + (pt.id === 'A' || pt.id === 'B' ? -12 : 15)}
-                    fill={darkMode ? "#f5f2e9" : "#1a1713"}
+                    fill={darkMode ? "#f2f5fa" : "#0c1a33"}
                     fontSize="13"
                     fontWeight="800"
                     textAnchor="middle"

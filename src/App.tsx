@@ -316,7 +316,7 @@ export default function App() {
                     <motion.div
                       layoutId="activeUnit"
                       className={`absolute inset-0 rounded-lg shadow-xs ${
-                        darkMode ? 'bg-stone-800 ring-1 ring-white/10' : 'bg-[#fcfaf4] ring-1 ring-black/5'
+                        darkMode ? 'bg-stone-800 ring-1 ring-white/10' : 'bg-white ring-1 ring-black/5'
                       }`}
                       style={{ zIndex: -1 }}
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
@@ -364,11 +364,11 @@ export default function App() {
           {/* Right Column: Calculations & persistence (5 cols) */}
           <div className="col-span-5 space-y-5">
             {/* Primary Calculations Output */}
-            <div className="bg-gradient-to-br from-brand-800 via-brand-800 to-brand-900 p-6 rounded-2xl text-white shadow-[0_12px_30px_-14px_rgba(7,48,36,0.65)] flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10">
+            <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-6 rounded-2xl text-white shadow-[0_16px_36px_-14px_rgba(12,26,51,0.55)] flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10">
               <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-              <div className="absolute -top-16 -right-10 w-44 h-44 bg-brand-400/15 rounded-full blur-2xl pointer-events-none"></div>
-              <div className="absolute -bottom-16 -left-10 w-36 h-36 bg-gold-400/10 rounded-full blur-2xl pointer-events-none"></div>
-              <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.18em] mb-2 text-center">
+              <div className="absolute -top-16 -right-10 w-44 h-44 bg-gold-400/12 rounded-full blur-2xl pointer-events-none"></div>
+              <div className="absolute -bottom-16 -left-10 w-36 h-36 bg-brand-400/15 rounded-full blur-2xl pointer-events-none"></div>
+              <span className="text-[10.5px] font-semibold text-gold-200/90 uppercase tracking-[0.2em] mb-2 text-center">
                 {t.totalCalculatedArea}
               </span>
               <div className="flex items-baseline gap-2 justify-center">
@@ -388,24 +388,24 @@ export default function App() {
                 </p>
               )}
 
-              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"></div>
+              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent"></div>
             </div>
 
             {/* Indian local subdivisions conversions */}
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-2xl border text-center space-y-1 transition-colors duration-300 card-surface">
-                <span className="text-[11px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.biswa}</span>
-                <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{biswa.toFixed(2)}</span>
+              <div className="p-4 rounded-2xl border border-t-2 border-t-gold-400/75 text-center space-y-1 transition-colors duration-300 card-surface">
+                <span className="text-[11px] font-bold text-brand-700 dark:text-gold-300 uppercase tracking-wider block">{t.biswa}</span>
+                <span className="text-2xl font-bold font-mono tabular-nums text-brand-900 dark:text-stone-100 block">{biswa.toFixed(2)}</span>
                 <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{t.northUPRegion}</span>
               </div>
-              <div className="p-4 rounded-2xl border text-center space-y-1 transition-colors duration-300 card-surface">
-                <span className="text-[11px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.bigha}</span>
-                <span className="text-2xl font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block">{bigha.toFixed(2)}</span>
+              <div className="p-4 rounded-2xl border border-t-2 border-t-gold-400/75 text-center space-y-1 transition-colors duration-300 card-surface">
+                <span className="text-[11px] font-bold text-brand-700 dark:text-gold-300 uppercase tracking-wider block">{t.bigha}</span>
+                <span className="text-2xl font-bold font-mono tabular-nums text-brand-900 dark:text-stone-100 block">{bigha.toFixed(2)}</span>
                 <span className={`text-[10px] font-medium block ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{t.standardRevenue}</span>
               </div>
               <div className="p-3.5 rounded-2xl border col-span-2 flex items-center justify-between px-5 transition-colors duration-300 card-surface">
-                <span className={`text-[11px] font-bold uppercase tracking-wider ${darkMode ? 'text-brand-400' : 'text-brand-800'}`}>{t.acre}</span>
-                <span className={`text-lg font-bold font-mono tabular-nums ${darkMode ? 'text-brand-300' : 'text-brand-950'}`}>{acre.toFixed(3)}</span>
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${darkMode ? 'text-gold-300' : 'text-brand-700'}`}>{t.acre}</span>
+                <span className={`text-lg font-bold font-mono tabular-nums ${darkMode ? 'text-stone-100' : 'text-brand-900'}`}>{acre.toFixed(3)}</span>
               </div>
             </div>
 
@@ -485,10 +485,10 @@ export default function App() {
                 />
 
                 {/* Mobile Primary Result Box */}
-                <div className="bg-gradient-to-br from-brand-800 via-brand-800 to-brand-900 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10 shadow-[0_12px_28px_-14px_rgba(7,48,36,0.65)]">
+                <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10 shadow-[0_14px_30px_-14px_rgba(12,26,51,0.55)]">
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-                  <div className="absolute -top-12 -right-8 w-32 h-32 bg-brand-400/15 rounded-full blur-2xl pointer-events-none"></div>
-                  <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.16em] mb-2 text-center">
+                  <div className="absolute -top-12 -right-8 w-32 h-32 bg-gold-400/12 rounded-full blur-2xl pointer-events-none"></div>
+                  <span className="text-[10.5px] font-semibold text-gold-200/90 uppercase tracking-[0.18em] mb-2 text-center">
                     {t.totalCalculatedArea}
                   </span>
                   <div className="flex items-baseline gap-2 justify-center">
@@ -505,22 +505,22 @@ export default function App() {
                       ≈ {areaInSqFt.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sq ft
                     </p>
                   )}
-                  <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"></div>
+                  <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent"></div>
                 </div>
 
                 {/* Mobile conversions */}
                 <div className="grid grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-2xl border text-center transition-colors duration-300 card-surface">
-                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.biswa}</span>
-                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{biswa.toFixed(2)}</span>
+                  <div className="p-3 rounded-2xl border border-t-2 border-t-gold-400/75 text-center transition-colors duration-300 card-surface">
+                    <span className="text-[10px] font-bold text-brand-700 dark:text-gold-300 uppercase tracking-wider block">{t.biswa}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-900 dark:text-stone-100 block mt-0.5">{biswa.toFixed(2)}</span>
                   </div>
-                  <div className="p-3 rounded-2xl border text-center transition-colors duration-300 card-surface">
-                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.bigha}</span>
-                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{bigha.toFixed(2)}</span>
+                  <div className="p-3 rounded-2xl border border-t-2 border-t-gold-400/75 text-center transition-colors duration-300 card-surface">
+                    <span className="text-[10px] font-bold text-brand-700 dark:text-gold-300 uppercase tracking-wider block">{t.bigha}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-900 dark:text-stone-100 block mt-0.5">{bigha.toFixed(2)}</span>
                   </div>
-                  <div className="p-3 rounded-2xl border text-center transition-colors duration-300 card-surface">
-                    <span className="text-[10px] font-bold text-brand-800 dark:text-brand-400 uppercase tracking-wider block">{t.acre}</span>
-                    <span className="text-lg font-bold font-mono tabular-nums text-brand-950 dark:text-brand-300 block mt-0.5">{acre.toFixed(3)}</span>
+                  <div className="p-3 rounded-2xl border border-t-2 border-t-gold-400/75 text-center transition-colors duration-300 card-surface">
+                    <span className="text-[10px] font-bold text-brand-700 dark:text-gold-300 uppercase tracking-wider block">{t.acre}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-brand-900 dark:text-stone-100 block mt-0.5">{acre.toFixed(3)}</span>
                   </div>
                 </div>
               </motion.div>
@@ -535,9 +535,9 @@ export default function App() {
                 transition={{ duration: 0.18, ease: "easeInOut" }}
                 className="space-y-5"
               >
-                <div className="bg-gradient-to-br from-brand-800 via-brand-800 to-brand-900 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10 shadow-[0_12px_28px_-14px_rgba(7,48,36,0.65)]">
+                <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-5 rounded-2xl text-white flex flex-col items-center justify-center relative overflow-hidden border border-brand-700/80 ring-1 ring-inset ring-white/10 shadow-[0_14px_30px_-14px_rgba(12,26,51,0.55)]">
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-500/0 via-gold-400 to-gold-500/0"></div>
-                  <span className="text-[10.5px] font-semibold text-brand-200 uppercase tracking-[0.16em] mb-2">
+                  <span className="text-[10.5px] font-semibold text-gold-200/90 uppercase tracking-[0.18em] mb-2">
                     {t.totalCalculatedArea}
                   </span>
                   <div className="flex items-baseline gap-2 justify-center">
@@ -608,8 +608,8 @@ export default function App() {
 
       {/* Mobile Bottom Navigation Sticky Bar (Hidden on desktop md+) */}
       {activeTool === 'standard' && (
-        <nav className={`fixed bottom-0 left-0 w-full z-45 flex justify-around items-center py-2.5 pb-safe border-t backdrop-blur-xl shadow-[0_-8px_24px_-12px_rgba(16,14,11,0.12)] md:hidden transition-colors duration-300 ${
-          darkMode ? 'bg-stone-950/85 border-stone-800/80' : 'bg-[#fcfaf4]/88 border-stone-200/80'
+        <nav className={`fixed bottom-0 left-0 w-full z-45 flex justify-around items-center py-2.5 pb-safe border-t backdrop-blur-xl shadow-[0_-8px_24px_-12px_rgba(12,26,51,0.12)] md:hidden transition-colors duration-300 ${
+          darkMode ? 'bg-stone-950/88 border-stone-800/80' : 'bg-white/88 border-stone-200/80'
         }`}>
           <motion.button
             onClick={() => setCurrentTab('calculator')}

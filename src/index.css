@@ -4,43 +4,39 @@
 @variant dark (&:where(.dark, .dark *));
 
 /*
- * Theme: "Emerald & Brass" premium.
+ * Theme: "Midnight Navy & Champagne Gold" executive survey suite.
  *
- * - `brand-*`  deep emerald — reserved for hero result & primary CTAs.
- * - `gold-*`   brass accent, used sparingly (hairlines, plot nodes, emphasis).
- * - `warn-*`   ochre, deliberately distinct from brand so warnings still read
- *              as warnings now that "amber" is gone.
- * - `stone-*`  warm paper / charcoal ink instead of Tailwind's cool grey.
- *
- * Everything is defined here once. A palette change must not require touching
- * components.
+ * - `brand-*`  midnight navy & sapphire — hero result, primary CTAs, plot accents.
+ * - `gold-*`   champagne gold accent — hairlines, plot nodes, luxury emphasis.
+ * - `warn-*`   ochre — warnings and "cannot draw" states.
+ * - `stone-*`  crisp architectural pearl (light) to deep obsidian (dark).
  */
 @theme {
   --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Fraunces", "Noto Sans Devanagari", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Brand — deep emerald */
-  --color-brand-50: #eff6f2;
-  --color-brand-100: #daebe3;
-  --color-brand-200: #b5d7c7;
-  --color-brand-300: #86bca5;
-  --color-brand-400: #559b80;
-  --color-brand-500: #2f7c60;
-  --color-brand-600: #0c5b42;
-  --color-brand-700: #0a4b37;
-  --color-brand-800: #083d2d;
-  --color-brand-900: #073024;
-  --color-brand-950: #041c15;
+  /* Brand — midnight navy & sapphire */
+  --color-brand-50: #f0f4fa;
+  --color-brand-100: #dce5f3;
+  --color-brand-200: #bccce6;
+  --color-brand-300: #8faad6;
+  --color-brand-400: #5d83be;
+  --color-brand-500: #375f9c;
+  --color-brand-600: #1f4277;
+  --color-brand-700: #17335e;
+  --color-brand-800: #112546;
+  --color-brand-900: #0c1a33;
+  --color-brand-950: #071021;
 
-  /* Brass accent */
-  --color-gold-100: #f6eedc;
-  --color-gold-200: #eadcb8;
-  --color-gold-300: #dcc79a;
-  --color-gold-400: #c8a96c;
-  --color-gold-500: #b08d4c;
-  --color-gold-600: #96753b;
-  --color-gold-700: #7a5e2a;
+  /* Champagne gold accent */
+  --color-gold-100: #f9f1df;
+  --color-gold-200: #f0dfb8;
+  --color-gold-300: #e3c98d;
+  --color-gold-400: #d4b165;
+  --color-gold-500: #bc9342;
+  --color-gold-600: #9e7830;
+  --color-gold-700: #7b5b22;
 
   /* Warning — ochre */
   --color-warn-50: #fdf6e3;
@@ -54,39 +50,39 @@
   --color-warn-800: #6b4718;
   --color-warn-900: #4e3413;
 
-  /* Warm neutrals — paper (light) to charcoal (dark) */
-  --color-stone-50: #faf8f2;
-  --color-stone-100: #f5f2e9;
-  --color-stone-200: #e8e2d4;
-  --color-stone-250: #dfd8c7;
-  --color-stone-300: #d4ccb9;
-  --color-stone-350: #c6bda8;
-  --color-stone-400: #a89f8b;
-  --color-stone-450: #948b77;
-  --color-stone-500: #7d7461;
-  --color-stone-550: #6b6353;
-  --color-stone-600: #5c5445;
-  --color-stone-650: #4e473a;
-  --color-stone-700: #403a30;
-  --color-stone-750: #353027;
-  --color-stone-800: #2b2620;
-  --color-stone-850: #211d18;
-  --color-stone-900: #1a1713;
-  --color-stone-950: #100e0b;
+  /* Architectural pearl (light) to deep obsidian (dark) */
+  --color-stone-50: #fafbfd;
+  --color-stone-100: #f2f5fa;
+  --color-stone-200: #e2e7f0;
+  --color-stone-250: #d6dde9;
+  --color-stone-300: #c8d1e0;
+  --color-stone-350: #b5c0d4;
+  --color-stone-400: #94a3b8;
+  --color-stone-450: #7e8ea5;
+  --color-stone-500: #64748b;
+  --color-stone-550: #55647a;
+  --color-stone-600: #475569;
+  --color-stone-650: #3b475a;
+  --color-stone-700: #334155;
+  --color-stone-750: #273244;
+  --color-stone-800: #1e293b;
+  --color-stone-850: #161f2e;
+  --color-stone-900: #111827;
+  --color-stone-950: #090d16;
 
-  /* Tighter corners read as "instrument", not "web template" */
-  --radius-2xl: 0.875rem;
-  --radius-3xl: 1rem;
+  /* Precision instrument radii */
+  --radius-2xl: 0.9rem;
+  --radius-3xl: 1.05rem;
 }
 
 /* Custom background grid for the plot canvas */
 .canvas-grid {
-  background-image: radial-gradient(circle, #b08d4c 1px, transparent 1px);
+  background-image: radial-gradient(circle, #94a3b8 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .canvas-grid-dark {
-  background-image: radial-gradient(circle, rgba(200, 169, 108, 0.22) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(212, 177, 101, 0.22) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -95,16 +91,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Layered paper/instrument elevation */
+/* Layered pearl/obsidian card elevation */
 .card-surface {
-  background-color: #fcfaf4;
-  border-color: rgba(212, 204, 185, 0.78);
-  box-shadow: 0 1px 2px rgba(16, 14, 11, 0.04), 0 10px 24px -14px rgba(16, 14, 11, 0.1);
+  background-color: #ffffff;
+  border-color: rgba(200, 209, 224, 0.72);
+  box-shadow: 0 1px 2px rgba(12, 26, 51, 0.04), 0 12px 28px -16px rgba(12, 26, 51, 0.11);
 }
 
 .dark .card-surface {
-  background-color: #1a1713;
-  border-color: #2b2620;
+  background-color: #111827;
+  border-color: #1e293b;
   border-top-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 14px 30px -14px rgba(0, 0, 0, 0.65);
 }

@@ -100,7 +100,7 @@ export default function DimensionsForm({
               className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
                   ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  : 'bg-stone-100 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
@@ -130,7 +130,7 @@ export default function DimensionsForm({
               className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
                   ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  : 'bg-stone-100 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
@@ -160,7 +160,7 @@ export default function DimensionsForm({
               className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
                   ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  : 'bg-stone-100 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
@@ -190,7 +190,7 @@ export default function DimensionsForm({
               className={`w-full border focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
                   ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-[#f4efe3] border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
+                  : 'bg-stone-100 border-stone-200 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
@@ -229,7 +229,7 @@ export default function DimensionsForm({
               className={`w-full border-2 border-dashed focus:border-solid focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-3 pr-11 text-sm font-semibold font-mono tabular-nums outline-none transition-all ${
                 darkMode 
                   ? 'bg-stone-850 border-stone-700 focus:bg-stone-950 text-stone-100 placeholder-stone-600' 
-                  : 'bg-[#f4efe3] border-stone-300 focus:bg-white text-stone-900 placeholder-stone-400'
+                  : 'bg-stone-100 border-stone-300 focus:bg-white text-stone-900 placeholder-stone-400'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-stone-400 dark:text-stone-500">
